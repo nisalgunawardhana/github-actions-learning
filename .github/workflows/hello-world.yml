@@ -36,5 +36,6 @@ jobs:
       
       - name: Access secret
         env:
-          my_secret: ${{secrets.TEST_SCORE}}
-        run: echo "secret length: ${#my_secret}"
+          my_secret: ${{ secrets.TEST_SCORE }}
+        run: |
+         echo "Secret length: ${#my_secret}"
