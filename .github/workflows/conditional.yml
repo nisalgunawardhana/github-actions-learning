@@ -1,0 +1,20 @@
+name: Conditional Execution
+
+on:
+    push:
+        branches: [main, develop]
+    pull_request:
+        branches: [main]
+
+jobs:
+    main-only:
+        name: trigger on main only
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v3
+            - name: list the content
+              run: ls -la
+            - name: Deploy (main only)
+              if: github.ref == 'refs/heads/main'
+              run: echo "Deploy to production ..."
