@@ -1,0 +1,19 @@
+name: Custom Workflow
+
+on:
+    push:
+        branches: [develop]
+jobs:
+    custom-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout repo
+              uses: actions/checkout@v3
+            - name: setup node
+              uses: actions/setup-node@v7
+              with:
+                node-version: 18
+            - name: install and test the app
+              working-directory: ./sample-app
+              run: npm install && npm test
+
